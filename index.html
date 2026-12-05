@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Free stylish nickname and fancy text generator with 40+ Unicode fonts and millions of combinations.">
+<title>NickForge – Stylish Nickname & Fancy Text Generator</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen text-slate-100">
+
+<header class="sticky top-0 z-30 glass-bar px-4 pt-3 pb-3">
+  <div class="mx-auto max-w-2xl">
+    <div class="flex items-center justify-between mb-2">
+      <h1 class="text-xl font-extrabold grad-text">⚡ NickForge</h1>
+      <span id="combo" class="pill text-xs px-3 py-1 rounded-full"></span>
+    </div>
+    <div class="relative">
+      <input id="name" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"
+        placeholder="Type your name…" aria-label="Your name"
+        class="w-full h-14 rounded-2xl pl-4 pr-12 text-lg bg-slate-800/80 border border-slate-700 placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+      <button id="clear" aria-label="Clear name" class="absolute right-1 top-1 w-12 h-12 text-slate-400 text-xl">✕</button>
+    </div>
+  </div>
+</header>
+
+<main class="mx-auto max-w-2xl px-4 pt-4 pb-32">
+
+  <!-- Generator -->
+  <section id="tab-gen">
+    <p id="hint" class="text-sm text-slate-400 mb-3">Previewing with “Nickname”. Type your name above to restyle everything.</p>
+    <div id="list" class="space-y-2"></div>
+    <div id="sentinel" class="h-1"></div>
+    <button id="more" class="btn-main w-full h-14 rounded-2xl font-bold text-lg mt-4">🎲 Generate 50 more</button>
+  </section>
+
+  <!-- Studio -->
+  <section id="tab-studio" class="hidden">
+    <div class="glass rounded-2xl p-4 mb-4 text-center">
+      <div id="preview" class="nick text-2xl min-h-[3rem] flex items-center justify-center"></div>
+      <div class="flex gap-2 mt-3">
+        <button id="s-copy" class="cp flex-1 h-12" data-act="copy" data-src="studio" data-label="Copy name">Copy name</button>
+        <button id="s-save" class="ib h-12 w-12" data-act="save" data-src="studio" aria-label="Save"></button>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <label class="block"><span class="lbl">Left symbol / frame</span><select id="sel-l" class="sel"></select></label>
+      <label class="block"><span class="lbl">Font style</span><select id="sel-f" class="sel"></select></label>
+      <label class="block"><span class="lbl">Letter separator</span><select id="sel-s" class="sel"></select></label>
+      <label class="block"><span class="lbl">Right symbol / frame</span><select id="sel-r" class="sel"></select></label>
+    </div>
+    <button id="s-rand" class="btn-main w-full h-14 rounded-2xl font-bold text-lg mt-4">🎲 Randomize mix</button>
+  </section>
+
+  <!-- Symbols -->
+  <section id="tab-sym" class="hidden">
+    <div class="seg mb-3" role="group" aria-label="Tap action">
+      <button data-mode="copy" class="on">Tap to copy</button>
+      <button data-mode="add">Tap to add to name</button>
+    </div>
+    <div id="chips" class="chips mb-3"></div>
+    <div id="grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2"></div>
+  </section>
+
+  <!-- Saved -->
+  <section id="tab-saved" class="hidden">
+    <div id="saved-list" class="space-y-2"></div>
+    <button id="clear-saved" class="w-full h-12 rounded-2xl mt-4 border border-slate-700 text-slate-400 hidden">Clear all saved</button>
+  </section>
+</main>
+
+<nav class="fixed bottom-0 inset-x-0 z-40 glass-bar nav">
+  <div class="mx-auto max-w-2xl grid grid-cols-4">
+    <button data-tab="gen" class="on"><span>✨</span>Generator</button>
+    <button data-tab="studio"><span>🎛️</span>Studio</button>
+    <button data-tab="sym"><span>👑</span>Symbols</button>
+    <button data-tab="saved"><span>💜</span>Saved <b id="badge" class="hidden">0</b></button>
+  </div>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
