@@ -188,3 +188,4 @@ let clr; $('#clear-saved').addEventListener('click', e => {
 /* init */
 $('#combo').textContent = TOTAL.toLocaleString() + '+ combos';
 syncSel(); renderSym(); renderSaved(); refreshAll();
+.nick, body {font-family: "Segoe UI Symbol", "Segoe UI Emoji", "Noto Sans Symbols 2", "Noto Color Emoji", sans-serif;}
